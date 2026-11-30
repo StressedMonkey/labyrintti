@@ -6,7 +6,6 @@ public class flashlight : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float startingBatterySeconds = 90f;
     [SerializeField] private Transform viewTransform;
-    [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private UnityEvent onBatteryDepleted = new UnityEvent();
 
     private Vector3 viewPositionOffset;
@@ -50,16 +49,10 @@ public class flashlight : MonoBehaviour
             initialLightIntensities[i] = lights[i].intensity;
         }
 
-        if (timerOwner == null)
-        {
-            timerOwner = this;
-            remainingBatterySeconds = startingBatterySeconds;
-            batteryDepleted = false;
-            if (gameOverPanel != null)
-            {
-                gameOverPanel.SetActive(false);
-            }
-        }
+        timerOwner = this;
+        remainingBatterySeconds = startingBatterySeconds;
+        batteryDepleted = false;
+        Time.timeScale = 1f;
     }
 
     private void Update()
@@ -76,6 +69,7 @@ public class flashlight : MonoBehaviour
         float brightness = startingBatterySeconds > 0f
             ? Mathf.Clamp01(remainingBatterySeconds / startingBatterySeconds)
             : 0f;
+
         for (int i = 0; i < lights.Length; i++)
         {
             if (lights[i] != null)
@@ -87,6 +81,8 @@ public class flashlight : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (viewTransform == null) return;
+
         transform.SetPositionAndRotation(
             viewTransform.TransformPoint(viewPositionOffset),
             viewTransform.rotation * viewRotationOffset);
@@ -106,6 +102,8 @@ public class flashlight : MonoBehaviour
 
     private void EndGame()
     {
+        if (batteryDepleted) return;
+
         batteryDepleted = true;
         for (int i = 0; i < lights.Length; i++)
         {
@@ -115,14 +113,8 @@ public class flashlight : MonoBehaviour
             }
         }
 
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(true);
-        }
-
         onBatteryDepleted.Invoke();
         Debug.Log("Game over: flashlight battery depleted.", this);
-        Time.timeScale = 0f;
     }
 
     private void OnDestroy()
