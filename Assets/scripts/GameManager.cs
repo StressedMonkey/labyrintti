@@ -27,4 +27,11 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainScene");
     }
+
+    public void MainMenu()
+    {
+        Debug.Log("mainmenu painettu");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
 }
