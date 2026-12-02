@@ -12,6 +12,11 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("defeat_scene");
     }
 
+    public void PlayGame()
+    {
+        SceneManager.LoadScene("MainScene", LoadSceneMode.Single);
+    }
+
     public void WonGame()
     {
         Debug.Log("Peli voitettu");
