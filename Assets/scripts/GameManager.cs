@@ -1,3 +1,4 @@
+using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,13 +18,16 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("MainScene", LoadSceneMode.Single);
     }
 
-    public void WonGame()
+    public void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Peli voitettu");
-        Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        SceneManager.LoadScene("VictoryScene");
+        if(other.CompareTag("Player"))
+        {
+            Debug.Log("Peli voitettu");
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            SceneManager.LoadScene("VictoryScene");
+        }
     }
 
     public void RestartGame()

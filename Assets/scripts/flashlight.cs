@@ -117,6 +117,7 @@ public class flashlight : MonoBehaviour
         Debug.Log("Game over: flashlight battery depleted.", this);
     }
 
+
     private void OnDestroy()
     {
         if (timerOwner == this)
