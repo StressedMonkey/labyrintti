@@ -1,3 +1,4 @@
+using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,13 +13,21 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("defeat_scene");
     }
 
-    public void WonGame()
+    public void PlayGame()
     {
-        Debug.Log("Peli voitettu");
-        Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        SceneManager.LoadScene("VictoryScene");
+        SceneManager.LoadScene("MainScene", LoadSceneMode.Single);
+    }
+
+    public void OnTriggerEnter(Collider other)
+    {
+        if(other.CompareTag("Player"))
+        {
+            Debug.Log("Peli voitettu");
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            SceneManager.LoadScene("VictoryScene");
+        }
     }
 
     public void RestartGame()
@@ -26,5 +35,12 @@ public class GameManager : MonoBehaviour
         Debug.Log("restart painettu");
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainScene");
+    }
+
+    public void MainMenu()
+    {
+        Debug.Log("mainmenu painettu");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 }
