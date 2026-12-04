@@ -14,7 +14,7 @@ public class flashlight : MonoBehaviour
     private float[] initialLightIntensities;
 
     private static flashlight timerOwner;
-    private static float remainingBatterySeconds;
+    public static float remainingBatterySeconds;
     private static bool batteryDepleted;
 
     private void Awake()
